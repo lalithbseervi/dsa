@@ -37,7 +37,7 @@ void infixtopostfix(char *infix, char *postfix) {
                 postfix[k++] = stack[top--];
             top--;
         } else {
-            while (top != -1 && precedence(stack[top] >= precedence(ch))) {
+            while (top != -1 && precedence(stack[top]) >= precedence(ch)) {
                 postfix[k++] = stack[top--];
             }
             stack[++top] = ch;

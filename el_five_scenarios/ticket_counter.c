@@ -1,14 +1,21 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 #define MAX 5
 
-typedef struct {
+typedef struct TicketQueueStruct {
     char names[MAX][64];
     int front, rear;
-} TicketQueue;
+} *TicketQueue;
 
-void takeToken(TicketQueue *q, char customerName[]) {
+TicketQueue createQueue() {
+    TicketQueue q = malloc(sizeof(struct TicketQueueStruct));
+    q->front = -1, q->rear = -1;
+    return q;
+}
+
+void takeToken(TicketQueue q, char customerName[]) {
     if (q->rear == MAX - 1) {
         printf("Queue is full! Please wait.\n");
         return;
@@ -22,7 +29,7 @@ void takeToken(TicketQueue *q, char customerName[]) {
     printf("Added %s to position %d\n", customerName, q->rear + 1);
 }
 
-void serveNext(TicketQueue *q) {
+void serveNext(TicketQueue q) {
     if (q->front == -1) {
         printf("No customers to serve\n");
         return;
@@ -34,14 +41,13 @@ void serveNext(TicketQueue *q) {
 }
 
 void main() {
-    TicketQueue q;
-    q.front = -1, q.rear = -1;
+    TicketQueue q = createQueue();
 
-    serveNext(&q);
+    serveNext(q);
 
-    takeToken(&q, "Ramesh");
-    takeToken(&q, "Ganesh");
+    takeToken(q, "Ramesh");
+    takeToken(q, "Ganesh");
 
-    serveNext(&q);
-    serveNext(&q);
+    serveNext(q);
+    serveNext(q);
 }
