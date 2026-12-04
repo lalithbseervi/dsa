@@ -15,8 +15,9 @@ void enqueue(struct CircularQueue *q) {
         printf("Queue is Full!\n");
         return;
     }
-        printf("Enter value: ");
-        scanf("%d", &value);
+    
+    printf("Enter value: ");
+    scanf("%d", &value);
 
     if (q->front == -1){
         q->front = 0;

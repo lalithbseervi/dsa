@@ -4,6 +4,15 @@
 int queue[MAX];
 int front = -1, rear = -1;
 
+// FIFO
+// [0, 1,    2,    3]
+//     front     rear
+
+// []
+// rear = MAX - 1
+
+// 1, 2, 3, 4
+
 void enqueue() {
     if (rear == MAX - 1) {
         printf("Queue is full.\n\n");
@@ -29,6 +38,7 @@ void dequeue() {
 
     printf("Removed element %d from the queue.\n\n", queue[front]);
     front++;
+    return;
 }
 
 void peek() {
